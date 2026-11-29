@@ -39,7 +39,7 @@ jobs:
 
       - name: Install GitVersion
         if: ${{ !cancelled() }}
-        uses: gittools/actions/gitversion/setup@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/setup@220647997b450f3e9364b6cf6a357197f17d924b # v4.7.2
         with:
           versionSpec: "6.x"
           preferLatestVersion: true
@@ -47,7 +47,7 @@ jobs:
       - name: Determine Version
         id: determine_version
         if: ${{ !cancelled() }}
-        uses: gittools/actions/gitversion/execute@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/execute@220647997b450f3e9364b6cf6a357197f17d924b # v4.7.2
         with:
           configFilePath: GitVersion.yml
 
@@ -247,7 +247,7 @@ jobs:
 
       - name: Create Pull Request with fixes
         if: always() && steps.check-token.outputs.token_available == 'true'
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: "[MegaLinter] Apply linter fixes"
@@ -312,7 +312,7 @@ jobs:
 
       - name: Install GitVersion
         if: ${{ !cancelled() }}
-        uses: gittools/actions/gitversion/setup@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/setup@220647997b450f3e9364b6cf6a357197f17d924b # v4.7.2
         with:
           versionSpec: "6.x"
           preferLatestVersion: true
@@ -320,7 +320,7 @@ jobs:
       - name: Determine Version
         id: determine_version
         if: ${{ !cancelled() }}
-        uses: gittools/actions/gitversion/execute@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/execute@220647997b450f3e9364b6cf6a357197f17d924b # v4.7.2
         with:
           configFilePath: GitVersion.yml
 
@@ -483,14 +483,14 @@ jobs:
           fetch-depth: 0
 
       - name: Install GitVersion
-        uses: gittools/actions/gitversion/setup@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/setup@220647997b450f3e9364b6cf6a357197f17d924b # v4.7.2
         with:
           versionSpec: "6.x"
           preferLatestVersion: true
 
       - name: Determine Version
         id: determine_version
-        uses: gittools/actions/gitversion/execute@7417b1089e2c7de93510f1901d656ddf60bb024f # v4.7.0
+        uses: gittools/actions/gitversion/execute@220647997b450f3e9364b6cf6a357197f17d924b # v4.7.2
         with:
           configFilePath: GitVersion.yml
 
